@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://4gmm0j835jsw"]
 
 [ext_resource type="PackedScene" uid="uid://bpvmq600s3d8y" path="res://Casual_2.gltf" id="1_glpr6"]
+[ext_resource type="Script" uid="uid://cy8wvps7v63wt" path="res://character.gd" id="1_pjt0s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_04fkm"]
 size = Vector3(1, 2, 1)
 
 [node name="Node3D" type="CharacterBody3D" unique_id=58555542]
+script = ExtResource("1_pjt0s")
 
 [node name="Casual_2" parent="." unique_id=2038165612 instance=ExtResource("1_glpr6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1353935, 0.1590336, 0.021086395)
@@ -74,8 +76,8 @@ autoplay = &"Idle"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1470122, 0)
 shape = SubResource("BoxShape3D_04fkm")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=530789750]
-transform = Transform3D(-0.9993606, 8.2484936e-10, 0.03575644, 0.017942721, 0.8649815, 0.501483, -0.030928656, 0.5018039, -0.86442834, 0, 2.4877877, -2.7888188)
+[node name="camera" type="Camera3D" parent="." unique_id=530789750]
+transform = Transform3D(-0.9993605, -6.443279e-10, 0.035756443, 0.017174417, 0.87709516, 0.48000962, -0.0313618, 0.48031673, -0.8765343, 0, 2.8819509, -3.0029104)
 fov = 57.139828
 
 [editable path="Casual_2"]
