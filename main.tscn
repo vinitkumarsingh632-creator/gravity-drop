@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2qsxbjmsu7m0"]
 
-[ext_resource type="PackedScene" uid="uid://br6e6ic5y13ot" path="res://tiles.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://b6uolwwx0c03o" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://4gmm0j835jsw" path="res://character.tscn" id="2_h2yge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5snl"]
@@ -13,8 +13,7 @@ background_mode = 2
 sky = SubResource("Sky_2uk1f")
 
 [node name="main" type="Node3D" unique_id=1375356217]
-
-[node name="tiles" parent="." unique_id=359334770 instance=ExtResource("1_0xm2m")]
+script = ExtResource("1_0xm2m")
 
 [node name="Node3D" parent="." unique_id=58555542 instance=ExtResource("2_h2yge")]
 
