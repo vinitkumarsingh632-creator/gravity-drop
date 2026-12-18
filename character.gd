@@ -4,9 +4,28 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 func  _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		$camera.rotate_y(-event.relative.x * 0.003)
+		rotate_y(-event.relative.x * 0.003)
 		
 		
 func _process(delta: float) -> void:
+	if(not is_on_floor()):
+		velocity += get_gravity() * delta
 	if(Input.is_action_just_pressed("ui_cancel")):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if(is_on_floor()):
+		pass
+	if Input.is_action_pressed("ui_accept"):
+		$"Casual_2/AnimationPlayer".play('Run')
+		var forward = transform.basis.z.normalized()
+		print(forward)
+		velocity.x = forward.x * 5
+		velocity.z = forward.z * 5
+	else:
+		$Casual_2/AnimationPlayer.play("Idle")
+		velocity.x = 0
+		velocity.z = 0
+	move_and_slide()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_released("ui_up"):
+		velocity.x = 0

@@ -8,7 +8,8 @@ func _ready() -> void:
 	for z in range(-10,10,1):
 		for x in range(-10,10,1):
 			var newTiles = tiles.instantiate()
-			newTiles.position = Vector3i(x,0,z)
+			newTiles.position.x = x * 1.7
+			newTiles.position.z = z * 1.7
 			add_child(newTiles)
 
 

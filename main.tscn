@@ -15,11 +15,11 @@ sky = SubResource("Sky_2uk1f")
 [node name="main" type="Node3D" unique_id=1375356217]
 script = ExtResource("1_0xm2m")
 
-[node name="Node3D" parent="." unique_id=58555542 instance=ExtResource("2_h2yge")]
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2031171466]
 transform = Transform3D(0.995919, 0, -0.09025202, 0.012817516, 0.98986393, 0.14143959, 0.089337215, -0.14201917, 0.9858243, 0, 8.357161, 8.792726)
 light_energy = 2.901
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1937847693]
 environment = SubResource("Environment_04fkm")
+
+[node name="character" parent="." unique_id=58555542 instance=ExtResource("2_h2yge")]

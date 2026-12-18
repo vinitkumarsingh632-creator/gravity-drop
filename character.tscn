@@ -6,13 +6,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_04fkm"]
 size = Vector3(1, 2, 1)
 
-[node name="Node3D" type="CharacterBody3D" unique_id=58555542]
+[node name="character" type="CharacterBody3D" unique_id=58555542]
 script = ExtResource("1_pjt0s")
 
 [node name="Casual_2" parent="." unique_id=2038165612 instance=ExtResource("1_glpr6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1353935, 0.1590336, 0.021086395)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1353935, 0.1590336, -0.18569714)
 
-[node name="Skeleton3D" parent="Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(2038165612, 86238487) index="0" unique_id=1341836575]
+[node name="Skeleton3D" parent="Casual_2/CharacterArmature" parent_id_path=PackedInt32Array(2038165612, 1787545261) index="0" unique_id=643333703]
 bones/1/rotation = Quaternion(0, 0.23553044, 0, 0.97186697)
 bones/3/rotation = Quaternion(0.04778156, 4.3005366e-07, 2.8440345e-08, 0.9988578)
 bones/4/rotation = Quaternion(0.08546471, -0.23748349, 0.011578166, 0.96755534)
@@ -69,7 +69,7 @@ bones/59/rotation = Quaternion(-0.0026737682, 3.3855315e-05, -9.0521596e-08, 0.9
 bones/60/rotation = Quaternion(0.70403296, 0.040968824, -0.040789682, 0.7078103)
 bones/61/rotation = Quaternion(-0.0026737682, -3.4093737e-05, 9.115905e-08, 0.9999964)
 
-[node name="AnimationPlayer" parent="Casual_2" index="1" unique_id=151797602]
+[node name="AnimationPlayer" parent="Casual_2" index="1" unique_id=1682036666]
 autoplay = &"Idle"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=498176262]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://br6e6ic5y13ot"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_jsigo"]
-size = Vector3(1, 0.3, 1)
+size = Vector3(1.3, 0.3, 1.3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5snl"]
 albedo_color = Color(0.5627473, 0.99364656, 0.72139925, 0.7058824)
@@ -12,7 +12,7 @@ size = Vector3(1, 0.3, 1)
 
 [node name="tiles" type="StaticBody3D" unique_id=359334770]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=467711195]
+[node name="tile" type="MeshInstance3D" parent="." unique_id=467711195]
 mesh = SubResource("BoxMesh_jsigo")
 surface_material_override/0 = SubResource("StandardMaterial3D_o5snl")
 
