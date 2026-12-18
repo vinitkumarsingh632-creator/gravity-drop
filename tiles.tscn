@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://br6e6ic5y13ot"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jsigo"]
+size = Vector3(1.5, 0.3, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5snl"]
+transparency = 1
+albedo_color = Color(0.5627473, 0.99364656, 0.72139925, 0.7058824)
+metallic_specular = 0.41
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2uk1f"]
+size = Vector3(1.5, 0.3, 1.5)
+
+[node name="tiles" type="StaticBody3D" unique_id=359334770]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=467711195]
+mesh = SubResource("BoxMesh_jsigo")
+surface_material_override/0 = SubResource("StandardMaterial3D_o5snl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1773504732]
+shape = SubResource("BoxShape3D_2uk1f")

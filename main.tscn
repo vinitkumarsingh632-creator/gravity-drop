@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://2qsxbjmsu7m0"]
+
+[ext_resource type="PackedScene" uid="uid://br6e6ic5y13ot" path="res://tiles.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://4gmm0j835jsw" path="res://character.tscn" id="2_h2yge"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5snl"]
+
+[sub_resource type="Sky" id="Sky_2uk1f"]
+sky_material = SubResource("ProceduralSkyMaterial_o5snl")
+
+[sub_resource type="Environment" id="Environment_04fkm"]
+background_mode = 2
+sky = SubResource("Sky_2uk1f")
+
+[node name="main" type="Node3D" unique_id=1375356217]
+
+[node name="tiles" parent="." unique_id=359334770 instance=ExtResource("1_0xm2m")]
+
+[node name="Node3D" parent="." unique_id=58555542 instance=ExtResource("2_h2yge")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2031171466]
+transform = Transform3D(0.995919, 0, -0.09025202, 0.012817516, 0.98986393, 0.14143959, 0.089337215, -0.14201917, 0.9858243, 0, 8.357161, 8.792726)
+light_energy = 2.901
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1937847693]
+environment = SubResource("Environment_04fkm")
