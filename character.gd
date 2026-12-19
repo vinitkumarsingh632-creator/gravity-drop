@@ -11,11 +11,12 @@ func _physics_process(delta: float) -> void:
 	
 	if(Input.is_action_just_pressed("ui_cancel")):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		
 	if (Input.is_action_just_pressed("ui_down")):
 		if(is_on_floor()):
-			velocity.y = 20
+			velocity.y = 6
+			
 	if Input.is_action_pressed("ui_up"):
-		print(is_on_floor())
 		Helper.gameStarted = true
 		$"Casual_2/AnimationPlayer".play('Run')
 		var forward = transform.basis.z.normalized()
@@ -28,10 +29,10 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0
 	move_and_slide()
 	if(position.y < -50):
-		print('doofer')
+		pass
 	if(not is_on_floor()):
 		
-		velocity += get_gravity() * delta * 5.0
+		velocity += get_gravity() * delta *1.2
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_released("ui_up"):

@@ -12,6 +12,32 @@ sky_material = SubResource("ProceduralSkyMaterial_o5snl")
 background_mode = 2
 sky = SubResource("Sky_2uk1f")
 
+[sub_resource type="SystemFont" id="SystemFont_o5snl"]
+font_names = PackedStringArray("Britannic")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2uk1f"]
+bg_color = Color(0.5647059, 0.52156866, 1, 0.85882354)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o5snl"]
+bg_color = Color(0.4333519, 0.4333519, 0.4333519, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04fkm"]
+bg_color = Color(0.9843137, 0.2784314, 0.6627451, 0.5176471)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="SystemFont" id="SystemFont_vgfrq"]
+font_names = PackedStringArray("Caladea")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jsigo"]
+bg_color = Color(0.9098039, 0.07058824, 0.078431375, 1)
+
 [node name="main" type="Node3D" unique_id=1375356217]
 script = ExtResource("1_0xm2m")
 
@@ -25,6 +51,67 @@ environment = SubResource("Environment_04fkm")
 [node name="character" parent="." unique_id=58555542 instance=ExtResource("2_h2yge")]
 
 [node name="bot" type="Timer" parent="." unique_id=133338848]
-wait_time = 0.3
+
+[node name="layer" type="CanvasLayer" parent="." unique_id=1300661266]
+
+[node name="level" type="Label" parent="layer" unique_id=2019819360]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -440.0
+offset_top = 86.0
+offset_right = 480.0
+offset_bottom = 216.0
+grow_horizontal = 2
+theme_override_fonts/font = SubResource("SystemFont_o5snl")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_2uk1f")
+text = "Welcome to Level 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="desc" type="Label" parent="layer" unique_id=326833819]
+custom_minimum_size = Vector2(800, 250)
+offset_left = 203.0
+offset_top = 232.0
+offset_right = 1003.0
+offset_bottom = 482.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_o5snl")
+text = "Collect 100 points to qualify to next level. Even after collecting 100 points, the game will not over until you fall."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="score" type="ProgressBar" parent="layer" unique_id=652530471]
+offset_left = 1.0
+offset_top = -5.0
+offset_right = 326.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.00019512206, 0.20404363, 0.66512084, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/background = SubResource("StyleBoxFlat_04fkm")
+show_percentage = false
+
+[node name="scoreText" type="Label" parent="layer" unique_id=537053508]
+offset_left = -1.0
+offset_top = -8.0
+offset_right = 325.0
+offset_bottom = 63.0
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="layer" unique_id=425318100]
+offset_left = 476.0
+offset_top = 488.0
+offset_right = 696.0
+offset_bottom = 560.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("SystemFont_vgfrq")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_jsigo")
+text = "CLOSE"
 
 [connection signal="timeout" from="bot" to="." method="_on_bot_timeout"]

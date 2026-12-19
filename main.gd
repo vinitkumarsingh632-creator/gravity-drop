@@ -6,23 +6,26 @@ var pending = []
 var allTiles = []
 var timerStarted = false
 # Called when the node enters the scene tree for the first time.
+func _hide_welcome():
+	$"layer/level".visible = false
 func _ready() -> void:
-	
-	for z in range(-10,10,1):
-		for x in range(-10,10,1):
+	get_tree().create_timer(2).timeout.connect(_hide_welcome)
+	for z in range(-1 * (Helper.levConfig[Helper.level - 1].z),Helper.levConfig[Helper.level - 1].z,1):
+		for x in range(-1 *( Helper.levConfig[Helper.level - 1].x),Helper.levConfig[Helper.level - 1].x,1):
 			var newTiles = tiles.instantiate()
 			newTiles.position.x = x * 2.7
 			newTiles.position.z = z * 2.7
 			
 			add_child(newTiles)
 			allTiles.append(newTiles)
+	$layer/score.max_value = Helper.levConfig[Helper.level - 1].target
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if(Helper.gameStarted and !timerStarted):
 		timerStarted = true
-		$bot.start()
+		$bot.start(Helper.levConfig[Helper.level - 1].bot)
 		
 
 func _on_bot_timeout() -> void:
