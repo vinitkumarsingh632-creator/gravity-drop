@@ -15,6 +15,7 @@ func _process(delta: float) -> void:
 	if(is_on_floor()):
 		pass
 	if Input.is_action_pressed("ui_accept"):
+		Helper.gameStarted = true
 		$"Casual_2/AnimationPlayer".play('Run')
 		var forward = transform.basis.z.normalized()
 		
