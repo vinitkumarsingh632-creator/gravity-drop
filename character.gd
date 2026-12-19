@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("ui_accept"):
 		$"Casual_2/AnimationPlayer".play('Run')
 		var forward = transform.basis.z.normalized()
-		print(forward)
+		
 		velocity.x = forward.x * 5
 		velocity.z = forward.z * 5
 	else:
