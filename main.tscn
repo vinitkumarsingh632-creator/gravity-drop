@@ -128,7 +128,7 @@ mouse_default_cursor_shape = 2
 theme_override_fonts/font = SubResource("SystemFont_vgfrq")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_0xm2m")
-text = "CLOSE"
+text = "NEXT"
 
 [node name="retry" type="Button" parent="layer" unique_id=807338003]
 visible = false
@@ -140,7 +140,9 @@ mouse_default_cursor_shape = 2
 theme_override_fonts/font = SubResource("SystemFont_vgfrq")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
-text = "CLOSE"
+text = "RETRY"
 
 [connection signal="timeout" from="bot" to="." method="_on_bot_timeout"]
 [connection signal="pressed" from="layer/close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="layer/next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="layer/retry" to="." method="_on_retry_pressed"]

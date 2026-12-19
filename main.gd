@@ -34,6 +34,7 @@ func _process(delta: float) -> void:
 	if(Helper.gameStarted and !timerStarted):
 		timerStarted = true
 		$bot.start(Helper.levConfig[Helper.level - 1].bot)
+	
 		
 
 func _on_bot_timeout() -> void:
@@ -55,3 +56,16 @@ func _on_close_pressed() -> void:
 		$layer/close.disabled = true
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		dialogClosed = true
+
+
+func _on_retry_pressed() -> void:
+	Helper.gameStarted = false
+	Helper.gameEnded = false
+	get_tree().reload_current_scene()
+
+
+func _on_next_pressed() -> void:
+	Helper.level+=1
+	Helper.gameStarted = false
+	Helper.gameEnded = false
+	get_tree().reload_current_scene()
