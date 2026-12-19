@@ -12,9 +12,10 @@ func _process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	if(Input.is_action_just_pressed("ui_cancel")):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if(is_on_floor()):
-		pass
-	if Input.is_action_pressed("ui_accept"):
+	if (Input.is_action_just_pressed("ui_down")):
+		if(is_on_floor()):
+			velocity.y = 4
+	if Input.is_action_pressed("ui_up"):
 		Helper.gameStarted = true
 		$"Casual_2/AnimationPlayer".play('Run')
 		var forward = transform.basis.z.normalized()
