@@ -36,7 +36,13 @@ corner_radius_bottom_left = 30
 font_names = PackedStringArray("Caladea")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jsigo"]
-bg_color = Color(0.9098039, 0.07058824, 0.078431375, 1)
+bg_color = Color(0.90838873, 0, 0.25427794, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
+bg_color = Color(0.22912154, 0.5806757, 0.07481428, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0.91040736, 0, 0.22784603, 1)
 
 [node name="main" type="Node3D" unique_id=1375356217]
 script = ExtResource("1_0xm2m")
@@ -66,7 +72,6 @@ grow_horizontal = 2
 theme_override_fonts/font = SubResource("SystemFont_o5snl")
 theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxFlat_2uk1f")
-text = "Welcome to Level 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -78,7 +83,6 @@ offset_right = 1003.0
 offset_bottom = 482.0
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_o5snl")
-text = "Collect 100 points to qualify to next level. Even after collecting 100 points, the game will not over until you fall."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -103,7 +107,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="layer" unique_id=425318100]
+[node name="close" type="Button" parent="layer" unique_id=425318100]
 offset_left = 476.0
 offset_top = 488.0
 offset_right = 696.0
@@ -114,4 +118,29 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_jsigo")
 text = "CLOSE"
 
+[node name="next" type="Button" parent="layer" unique_id=338050005]
+visible = false
+offset_left = 770.0
+offset_top = 488.0
+offset_right = 990.0
+offset_bottom = 560.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("SystemFont_vgfrq")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_0xm2m")
+text = "CLOSE"
+
+[node name="retry" type="Button" parent="layer" unique_id=807338003]
+visible = false
+offset_left = 199.0
+offset_top = 492.0
+offset_right = 419.0
+offset_bottom = 564.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = SubResource("SystemFont_vgfrq")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+text = "CLOSE"
+
 [connection signal="timeout" from="bot" to="." method="_on_bot_timeout"]
+[connection signal="pressed" from="layer/close" to="." method="_on_close_pressed"]
