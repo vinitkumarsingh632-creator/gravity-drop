@@ -1,7 +1,8 @@
 extends CharacterBody3D
 
 func _ready() -> void:
-	pass
+	$"../".tiles_prepared.connect(_position_character)
+	
 func  _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * 0.003)
@@ -50,3 +51,9 @@ func _physics_process(delta: float) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_released("ui_up"):
 		velocity.x = 0
+func _position_character ():
+	var entropy = randi_range(0,$"../".allTiles.size()-1)
+	position.x = $"../".allTiles[entropy].position.x
+	position.z = $"../".allTiles[entropy].position.z
+	print($"../".allTiles[entropy].position.x)
+	print(position.x)
