@@ -23,3 +23,7 @@ light_energy = 2.901
 environment = SubResource("Environment_04fkm")
 
 [node name="character" parent="." unique_id=58555542 instance=ExtResource("2_h2yge")]
+
+[node name="bot" type="Timer" parent="." unique_id=133338848]
+
+[connection signal="timeout" from="bot" to="." method="_on_bot_timeout"]

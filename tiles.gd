@@ -1,6 +1,6 @@
 extends StaticBody3D
 
-var status = false
+var transparencyStart = false
 var gameStarted = Helper.gameStarted
 @onready var material = preload("res://red.tres")
 # Called when the node enters the scene tree for the first time.
@@ -12,20 +12,23 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	pass
-	if(status and $tile.transparency == 1):
-		status = false
-		$tile.call_deferred("set_surface_override_material", 0, material)
+	if((transparencyStart ) and $tile.transparency == 1):
+		transparencyStart = false
+		
+		$"../".allTiles.erase(self)
+		$"../".pending.erase(self)
+		
 		call_deferred("queue_free")
-	elif(status ):
+	elif(transparencyStart or $"../".pending.has(self)):
 		$tile.transparency = move_toward($tile.transparency,1,0.006)
-		print($tile.transparency)
+	
 		
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if(Helper.gameStarted and body is CharacterBody3D):
 		
-		status = true
-		$tile.material_override = material
+		transparencyStart = true
+		$tile.call_deferred("set_surface_override_material", 0, material)
 		
 		
 		

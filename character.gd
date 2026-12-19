@@ -9,6 +9,7 @@ func  _unhandled_input(event: InputEvent) -> void:
 		
 func _process(delta: float) -> void:
 	if(not is_on_floor()):
+		
 		velocity += get_gravity() * delta
 	if(Input.is_action_just_pressed("ui_cancel")):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
