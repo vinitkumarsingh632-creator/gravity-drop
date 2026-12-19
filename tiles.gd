@@ -11,24 +11,26 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	pass
-	if((transparencyStart ) and $tile.transparency == 1):
+	
+	if (transparencyStart or $"../".pending.has(self)) and $tile.transparency == 1:
 		transparencyStart = false
 		
 		$"../".allTiles.erase(self)
 		$"../".pending.erase(self)
 		
-		call_deferred("queue_free")
+		queue_free()
 	elif(transparencyStart or $"../".pending.has(self)):
 		$tile.transparency = move_toward($tile.transparency,1,0.006)
 	
 		
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	if(Helper.gameStarted and body is CharacterBody3D):
+	
+	if(Helper.gameStarted and !$"../".pending.has(self)):
+		if(Helper.gameStarted and body is CharacterBody3D):
+			transparencyStart = true
+			$tile.call_deferred("set_surface_override_material", 0, material)
 		
-		transparencyStart = true
-		$tile.call_deferred("set_surface_override_material", 0, material)
 		
 		
 		

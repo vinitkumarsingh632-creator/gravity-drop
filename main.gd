@@ -11,8 +11,9 @@ func _ready() -> void:
 	for z in range(-10,10,1):
 		for x in range(-10,10,1):
 			var newTiles = tiles.instantiate()
-			newTiles.position.x = x * 1.7
-			newTiles.position.z = z * 1.7
+			newTiles.position.x = x * 2.7
+			newTiles.position.z = z * 2.7
+			
 			add_child(newTiles)
 			allTiles.append(newTiles)
 
@@ -29,5 +30,4 @@ func _on_bot_timeout() -> void:
 	var randomValue = randi_range(0,allTiles.size()-1)
 	var randomTiles = allTiles[randomValue]
 	pending.append(randomTiles)
-	print("randomValue")
 	randomTiles.get_node("tile").set_surface_override_material(0,resource)
