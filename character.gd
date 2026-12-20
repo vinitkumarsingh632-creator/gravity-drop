@@ -30,11 +30,11 @@ func _physics_process(delta: float) -> void:
 	if(Input.is_action_just_pressed("ui_cancel")):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		
-	if (Input.is_action_just_pressed("ui_down")):
+	if (Input.is_action_just_pressed("jump")):
 		if(is_on_floor()):
 			velocity.y = 6
 			
-	if Input.is_action_pressed("ui_up") and $"../".dialogClosed:
+	if Input.is_action_pressed("forward") and $"../".dialogClosed:
 		Helper.gameStarted = true
 		$"Casual_2/AnimationPlayer".play('Run')
 		var forward = transform.basis.z.normalized()
@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta *1.2
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_released("ui_up"):
+	if event.is_action_released("forward"):
 		velocity.x = 0
 func _position_character ():
 	var entropy = randi_range(0,$"../".allTiles.size()-1)
