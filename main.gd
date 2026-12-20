@@ -16,7 +16,7 @@ func _ready() -> void:
 	for z in range(-1 * (Helper.levConfig[Helper.level - 1].z),Helper.levConfig[Helper.level - 1].z,1):
 		for x in range(-1 *( Helper.levConfig[Helper.level - 1].x),Helper.levConfig[Helper.level - 1].x,1):
 			
-			if(Helper.level == 2 and _entropy() == 0):
+			if(Helper.level >= 2 and _entropy() == 0):
 				continue
 			var newTiles = tiles.instantiate()
 			newTiles.position.x = x * 2.7

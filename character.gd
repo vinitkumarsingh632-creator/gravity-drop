@@ -21,7 +21,11 @@ func _physics_process(delta: float) -> void:
 		else:
 			$"../layer/desc".text = Helper.levConfig[Helper.level - 1].lose
 		$"../layer/desc".visible = true
-		$"../layer/next".visible = true
+		if(Helper.level == 3):
+			$"../layer/next".visible = false
+			$"../layer/next".disabled = true
+		else:
+			$"../layer/next".visible = true
 		$"../layer/retry".visible = true
 	if(Input.is_action_just_pressed("ui_cancel")):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -55,5 +59,3 @@ func _position_character ():
 	var entropy = randi_range(0,$"../".allTiles.size()-1)
 	position.x = $"../".allTiles[entropy].position.x
 	position.z = $"../".allTiles[entropy].position.z
-	print($"../".allTiles[entropy].position.x)
-	print(position.x)
