@@ -2,7 +2,7 @@
 
 <p align="center">
 <img src="Screenshot\Screenshot 2026-12-20 093619.png" width="30%"/>
-<img src="Screenshot\Screenshot 2026-12-20 093638.png" widh="30%"/>
+<img src="Screenshot\Screenshot 2026-12-20 093638.png" width="30%"/>
 <img src="Screenshot\Screenshot 2026-12-20 093651.png" width="30%"/>
 </p>
 
